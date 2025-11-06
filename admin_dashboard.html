@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<style>
+  body { margin:0; font-family: Arial; display:flex; min-height:100vh; }
+  .sidebar { width:220px; background:#e9ecef; padding:20px; border-radius:0 0 0 0; height:100vh; box-sizing:border-box; position:fixed; }
+  .sidebar button { width:100%; margin-bottom:10px; padding:10px; border:none; border-radius:5px; background:#007bff; color:white; cursor:pointer; text-align:left; }
+  .sidebar button:hover { background:#0056b3; }
+  .main-content { margin-left:240px; padding:20px; flex:1; }
+  .card { background:#007bff; color:white; padding:20px; margin:10px 0; border-radius:10px; display:flex; justify-content:space-between; align-items:center; }
+  table { width:100%; border-collapse: collapse; margin-top:20px; }
+  th, td { border:1px solid #ccc; padding:10px; text-align:left; }
+  footer { background:#007bff; color:white; text-align:center; padding:10px; position:fixed; bottom:0; width:100%; }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <button type="button" onclick="showAdminContent('dashboard')">Tableau de bord</button>
+  <button type="button" onclick="showAdminContent('teachers')">Gérer les enseignants</button>
+  <button type="button" onclick="showAdminContent('courses')">Gérer les cours</button>
+</div>
+
+<div class="main-content" id="adminMainContent">
+  <!-- Contenu du dashboard -->
+</div>
+
+<footer>
+  &copy; 2025 Gestion de Présence
+</footer>
+
+<script>
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+
+  function showAdminContent(section){
+    const main = document.getElementById('adminMainContent');
+    if(section==='dashboard'){
+      main.innerHTML = `<div class="card"><span>Total Enseignants</span><span>${users.filter(u=>u.role==='teacher').length}</span></div>
+                        <div class="card"><span>Total Cours</span><span>10</span></div>`;
+    } else if(section==='teachers'){
+      let table = `<h2>Gérer les enseignants</h2><table><tr><th>Nom</th><th>Email</th></tr>`;
+      users.filter(u=>u.role==='teacher').forEach(t=>table+=`<tr><td>${t.name}</td><td>${t.email}</td></tr>`);
+      table+='</table>';
+      main.innerHTML = table;
+    } else if(section==='courses'){
+      main.innerHTML = `<h2>Gérer les cours</h2><table><tr><th>Nom du cours</th><th>Enseignant</th></tr>
+                        <tr><td>Mathématiques</td><td>Jean Dupont</td></tr></table>`;
+    }
+  }
+
+  // Afficher le dashboard par défaut
+  showAdminContent('dashboard');
+</script>
+
+</body>
+</html>

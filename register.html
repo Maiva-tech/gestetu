@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription</title>
+<style>
+  body { font-family: Arial; margin:0; padding:0; display:flex; flex-direction:column; min-height:100vh; }
+  header { background:#007bff; color:white; padding:15px; text-align:center; }
+  main { flex:1; display:flex; justify-content:center; align-items:center; }
+  form { background:#f8f9fa; padding:30px; border-radius:10px; width:300px; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+  input, select { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc; }
+  button { width:100%; padding:12px; border:none; border-radius:5px; background:#007bff; color:white; cursor:pointer; }
+  button:hover { background:#0056b3; }
+  .footer-link { text-align:center; margin-top:10px; }
+  footer { background:#007bff; color:white; text-align:center; padding:10px; }
+  .error { color:red; font-size:14px; }
+  .message { color:green; font-size:14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h2>Inscription</h2>
+</header>
+
+<main>
+  <form onsubmit="return false;">
+    <input type="text" id="regName" placeholder="Nom complet" required>
+    <input type="email" id="regEmail" placeholder="Email" required>
+    <input type="password" id="regPassword" placeholder="Mot de passe" required>
+    <input type="password" id="regPasswordConfirm" placeholder="Confirmer mot de passe" required>
+    <select id="regRole">
+      <option value="admin">Admin</option>
+      <option value="teacher">Enseignant</option>
+    </select>
+    <button type="button" onclick="register()">S'inscrire</button>
+    <div class="error" id="registerError"></div>
+    <div class="message" id="registerMessage"></div>
+    <div class="footer-link">
+      Déjà inscrit ? <a href="login.html">Connexion</a>
+    </div>
+  </form>
+</main>
+
+<footer>
+  &copy; 2025 Gestion de Présence
+</footer>
+
+<script>
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+
+  function register(){
+    const name = document.getElementById('regName').value;
+    const email = document.getElementById('regEmail').value;
+    const pass = document.getElementById('regPassword').value;
+    const passConfirm = document.getElementById('regPasswordConfirm').value;
+    const role = document.getElementById('regRole').value;
+    const errorEl = document.getElementById('registerError');
+    const msgEl = document.getElementById('registerMessage');
+    errorEl.textContent=''; msgEl.textContent='';
+
+    if(!name || !email || !pass || !passConfirm){ errorEl.textContent="Veuillez remplir tous les champs"; return; }
+    if(pass!==passConfirm){ errorEl.textContent="Les mots de passe ne correspondent pas"; return; }
+
+    users.push({name,email,password:pass,role});
+    localStorage.setItem('users', JSON.stringify(users));
+
+    msgEl.textContent="Inscription réussie ! Redirection vers la connexion...";
+    setTimeout(()=>window.location.href='login.html',1500);
+  }
+</script>
+
+</body>
+</html>

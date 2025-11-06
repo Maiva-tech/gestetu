@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard</title>
+<style>
+  body { margin:0; font-family: Arial; display:flex; min-height:100vh; }
+  .sidebar { width:220px; background:#e9ecef; padding:20px; border-radius:0 0 0 0; height:100vh; box-sizing:border-box; position:fixed; }
+  .sidebar button { width:100%; margin-bottom:10px; padding:10px; border:none; border-radius:5px; background:#007bff; color:white; cursor:pointer; text-align:left; }
+  .sidebar button:hover { background:#0056b3; }
+  .main-content { margin-left:240px; padding:20px; flex:1; }
+  .card { background:#007bff; color:white; padding:20px; margin:10px 0; border-radius:10px; display:flex; justify-content:space-between; align-items:center; }
+  table { width:100%; border-collapse: collapse; margin-top:20px; }
+  th, td { border:1px solid #ccc; padding:10px; text-align:left; }
+  footer { background:#007bff; color:white; text-align:center; padding:10px; position:fixed; bottom:0; width:100%; }
+  input { padding:10px; margin-bottom:10px; width:50%; }
+  button.attendance-btn { width:auto; margin-left:10px; }
+  .msg { margin-top:10px; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <button type="button" onclick="showTeacherContent('dashboard')">Tableau de bord</button>
+  <button type="button" onclick="showTeacherContent('students')">Gérer les étudiants</button>
+  <button type="button" onclick="showTeacherContent('attendance')">Présences</button>
+</div>
+
+<div class="main-content" id="teacherMainContent">
+  <!-- Contenu du dashboard -->
+</div>
+
+<footer>
+  &copy; 2025 Gestion de Présence
+</footer>
+
+<script>
+  let presences = [];
+
+  function showTeacherContent(section){
+    const main = document.getElementById('teacherMainContent');
+    if(section==='dashboard'){
+      main.innerHTML = `<div class="card"><span>Total Étudiants</span><span>30</span></div>
+                        <div class="card"><span>Présences Aujourd'hui</span><span>${presences.length}</span></div>`;
+    } else if(section==='students'){
+      main.innerHTML = `<h2>Gérer les étudiants</h2><table><tr><th>Nom</th><th>Matricule</th></tr>
+                        <tr><td>Ali Ahmed</td><td>202501</td></tr></table>`;
+    } else if(section==='attendance'){
+      let table = `<h2>Enregistrer présence</h2>
+                   <input type="text" id="studentMatricule" placeholder="Matricule">
+                   <button type="button" class="attendance-btn" onclick="recordAttendance()">Valider</button>
+                   <div class="msg" id="attendanceMsg"></div>
+                   <h3>Présences actuelles</h3>
+                   <table><tr><th>Matricule</th><th>Présence</th></tr>`;
+      presences.forEach(m=>table+=`<tr><td>${m}</td><td>✔</td></tr>`);
+      table+='</table>';
+      main.innerHTML = table;
+    }
+  }
+
+  function recordAttendance(){
+    const matricule = document.getElementById('studentMatricule').value;
+    const msgEl = document.getElementById('attendanceMsg');
+    if(!matricule){ msgEl.textContent="Veuillez entrer votre matricule"; msgEl.style.color="red"; return; }
+    if(presences.includes(matricule)){ msgEl.textContent="Présence déjà enregistrée"; msgEl.style.color="red"; return; }
+    presences.push(matricule);
+    msgEl.textContent="Présence enregistrée !"; msgEl.style.color="green";
+    showTeacherContent('attendance');
+  }
+
+  showTeacherContent('dashboard');
+</script>
+
+</body>
+</html>

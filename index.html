@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accueil - Gestion de Présence</title>
+<style>
+  body, html {
+    margin:0; padding:0; font-family: Arial, sans-serif; height:100%;
+    background: url('background.jpg') no-repeat center center fixed;
+    background-size: cover;
+  }
+  header {
+    background: rgba(0,123,255,0.9);
+    color:#fff; padding:15px; position:fixed; top:0; width:100%; z-index:1000;
+  }
+  main {
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    height:100vh; padding-top:80px; box-sizing:border-box;
+  }
+  h1 { color:white; margin-bottom:20px; }
+  button {
+    padding:15px 30px; margin:10px; border:none; border-radius:5px;
+    background:#007bff; color:white; cursor:pointer; font-size:16px;
+  }
+  button:hover { background:#0056b3; }
+  footer {
+    position:fixed; bottom:0; width:100%; background:#007bff; color:white; text-align:center; padding:10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h2>Gestion de Présence</h2>
+</header>
+
+<main>
+  <h1>Bienvenue</h1>
+  <button type="button" onclick="goToLogin()">Connexion</button>
+  <button type="button" onclick="goToRegister()">S'inscrire</button>
+</main>
+
+<footer>
+  &copy; 2025 Gestion de Présence. Tous droits réservés.
+</footer>
+
+<script>
+  function goToLogin(){ window.location.href='login.html'; }
+  function goToRegister(){ window.location.href='register.html'; }
+</script>
+
+</body>
+</html>

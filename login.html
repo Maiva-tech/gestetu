@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion</title>
+<style>
+  body { font-family: Arial; margin:0; padding:0; display:flex; flex-direction:column; min-height:100vh; }
+  header { background:#007bff; color:white; padding:15px; text-align:center; }
+  main { flex:1; display:flex; justify-content:center; align-items:center; }
+  form { background:#f8f9fa; padding:30px; border-radius:10px; width:300px; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+  input, select { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc; }
+  button { width:100%; padding:12px; border:none; border-radius:5px; background:#007bff; color:white; cursor:pointer; }
+  button:hover { background:#0056b3; }
+  .footer-link { text-align:center; margin-top:10px; }
+  footer { background:#007bff; color:white; text-align:center; padding:10px; }
+  .error { color:red; font-size:14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h2>Connexion</h2>
+</header>
+
+<main>
+  <form onsubmit="return false;">
+    <input type="email" id="loginEmail" placeholder="Email" required>
+    <input type="password" id="loginPassword" placeholder="Mot de passe" required>
+    <select id="loginRole">
+      <option value="admin">Admin</option>
+      <option value="teacher">Enseignant</option>
+    </select>
+    <button type="button" onclick="login()">Se connecter</button>
+    <div class="error" id="loginError"></div>
+    <div class="footer-link">
+      Pas encore inscrit ? <a href="register.html">S'inscrire</a>
+    </div>
+  </form>
+</main>
+
+<footer>
+  &copy; 2025 Gestion de Présence
+</footer>
+
+<script>
+  let users = JSON.parse(localStorage.getItem('users')) || [];
+  
+  function login(){
+    const email = document.getElementById('loginEmail').value;
+    const pass = document.getElementById('loginPassword').value;
+    const role = document.getElementById('loginRole').value;
+    const errorEl = document.getElementById('loginError');
+    errorEl.textContent='';
+
+    const user = users.find(u=>u.email===email && u.password===pass && u.role===role);
+    if(!user){ errorEl.textContent="Email, mot de passe ou rôle incorrect"; return; }
+
+    if(role==='admin') window.location.href='admin_dashboard.html';
+    else if(role==='teacher') window.location.href='teacher_dashboard.html';
+  }
+</script>
+
+</body>
+</html>
